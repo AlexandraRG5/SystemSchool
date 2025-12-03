@@ -1,0 +1,96 @@
+<%- include("../templates/header", {titulo:"Portal del Estudiante"}) %>
+
+<div class="d-flex flex-column justify-content-center align-items-center vh-100" style="padding: 20px;">
+    
+    <div class="card card-custom shadow-lg border-custom" style="max-width: 900px; width: 90%;">
+        
+        <div class="card-header border-custom">
+            <ul class="nav nav-tabs card-header-tabs" id="portalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="calificaciones-tab" data-bs-toggle="tab" data-bs-target="#calificaciones-pane" type="button" role="tab" aria-controls="calificaciones-pane" aria-selected="true" style="background-color: #3f72af; color: white; border-color: #3f72af;">Calificaciones</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link text-white opacity-75" id="asistencia-tab" data-bs-toggle="tab" data-bs-target="#asistencia-pane" type="button" role="tab" aria-controls="asistencia-pane" aria-selected="false">Asistencia</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link text-white opacity-75" id="materias-tab" data-bs-toggle="tab" data-bs-target="#materias-pane" type="button" role="tab" aria-controls="materias-pane" aria-selected="false">Materias</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card-body">
+            <div class="tab-content" id="portalTabsContent">
+                
+                <div class="tab-pane fade show active" id="calificaciones-pane" role="tabpanel" aria-labelledby="calificaciones-tab" tabindex="0">
+                    <h5 class="card-title text-white">Resumen de Calificaciones</h5>
+                    <table class="table table-dark table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Materia</th>
+                                <th scope="col">Parcial 1</th>
+                                <th scope="col">Parcial 2</th>
+                                <th scope="col">Parcial 3</th>
+                                <th scope="col">Promedio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (calificaciones && calificaciones.length) { %>
+                                <% calificaciones.forEach((c, index) => { %>
+                                    <tr>
+                                        <th scope="row"><%= index + 1 %></th>
+                                        <td><%= c.materia || ('Materia ' + (index + 1)) %></td>
+                                        <td><%= Number(c.parcial1 || 0) %></td>
+                                        <td><%= Number(c.parcial2 || 0) %></td>
+                                        <td><%= Number(c.parcial3 || 0) %></td>
+                                        <td><%= (Number(c.promedio ?? ((Number(c.parcial1||0)+Number(c.parcial2||0)+Number(c.parcial3||0))/3))).toFixed(2) %></td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="6">No hay calificaciones registradas</td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                    <p class="card-text text-custom-light">Aquí se mostrará la tabla de tus últimas notas y promedio general.</p>
+                    <a href="#" class="btn btn-outline-primary">Dudas sobre calificaciones</a>
+                </div>
+                
+                <div class="tab-pane fade" id="asistencia-pane" role="tabpanel" aria-labelledby="asistencia-tab" tabindex="0">
+                    <h5 class="card-title text-white">Reporte de Asistencia</h5>
+                    <p class="card-text text-custom-light">Consulta el porcentaje de asistencia por materia y el total de faltas.</p>
+                    <a href="#" class="btn btn-outline-warning">Solicitar Justificante</a>
+                </div>
+                
+                <div class="tab-pane fade" id="materias-pane" role="tabpanel" aria-labelledby="materias-tab" tabindex="0">
+                    <h5 class="card-title text-white">Listado de Materias Actuales</h5>
+                    <table class="table table-dark table-striped mt-3">
+                    <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Materia</th>
+                                <th scope="col">Horario</th>
+                                <th scope="col">Profesor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">1</th>
+                                <td>Matemáticas</td>
+                                <td>Lunes y Miércoles 10:00 - 11:30</td>
+                                <td>Ing. Carlos López</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="card-text text-custom-light">Accede a los horarios, nombres de profesores y materiales de cada curso.</p>
+                    <a href="#" class="btn btn-outline-info">Ver Horario</a>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<%- include("../templates/footer") %>

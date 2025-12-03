@@ -1,0 +1,38 @@
+<%- include("../templates/header", {titulo:"Inicio de Sesión"}) %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card card-custom shadow-lg border-custom">
+                <h5 class="card-header bg-primary text-white text-center">SystemSchool</h5>
+                
+                <div class="card-body">
+                    <h5 class="card-title text-white fw-semibold mb-3">Iniciar Sesión</h5>
+                    <p class="card-text text-custom-light mb-4">
+                        Por favor, ingrese su email y su contraseña para acceder a su cuenta.
+                    </p>
+
+                    <form action="/login" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="Email" class="form-label text-white opacity-75">Email</label>
+                            <input type="text" class="form-control" id="email" name="email" placeholder="Ingrese su email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label text-white opacity-75">Contraseña</label>
+                            <input type="number" class="form-control" id="contraseña" name="contraseña" placeholder="***********" required>
+                        </div>
+                            <button type="submit" class="btn btn-custom-blue btn-lg w-100 mt-3" href="portal_estudiante">Iniciar Sesión</button>
+                    </form>
+
+                    <div class="mt-3 text-center">
+                        <a href="#" class="card-link text-custom-light small">¿Olvidó su contraseña?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include("../templates/footer") %>

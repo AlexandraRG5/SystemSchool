@@ -1,0 +1,138 @@
+<%- include("../templates/header", {titulo:"Portal del Profesor"}) %>
+
+<div class="d-flex flex-column justify-content-center align-items-center vh-100" style="padding: 20px;">
+    
+    <div class="card card-custom shadow-lg border-custom" style="max-width: 900px; width: 90%;">
+        
+        <div class="card-header border-custom">
+            <ul class="nav nav-tabs card-header-tabs" id="portalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="calificaciones-tab" 
+                    data-bs-toggle="tab" data-bs-target="#calificaciones-pane" type="button" role="tab" aria-controls="calificaciones-pane" aria-selected="true" style="background-color: #3f72af; color: white; border-color: #3f72af;">Asignar Calificaciones</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link text-white opacity-75" id="asistencia-tab" data-bs-toggle="tab" 
+                    data-bs-target="#asistencia-pane" type="button" role="tab" aria-controls="asistencia-pane" aria-selected="false">Reporte Asistencia</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link text-white opacity-75" id="materias-tab" 
+                    data-bs-toggle="tab" data-bs-target="#materias-pane" type="button" role="tab" aria-controls="materias-pane" aria-selected="false">Mis Materias</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card-body">
+            <div class="tab-content" id="portalTabsContent">
+                
+                <div class="tab-pane fade show active" id="calificaciones-pane" role="tabpanel" aria-labelledby="calificaciones-tab" tabindex="0">
+                    <h5 class="card-title text-white mb-4">Ingreso de Calificaciones por Alumno</h5>
+                    
+                    <div class="row g-3 align-items-end">
+                        
+                        
+                        <form id="formCalificacion" method="POST" action="/profesor/calificar" class="row g-3 align-items-end">
+                        <div class="col-md-6">
+                            <label for="selectMateria" class="form-label text-white opacity-75 visually-hidden">Materia</label>
+                            <select name="materia" class="form-select mb-3" id="selectMateria" aria-label="Selecciona la materia" required>
+                                <option value="" selected>Selecciona la materia</option>
+                                <% if (materias && materias.length) { %>
+                                    <% materias.forEach((m) => { %>
+                                        <option value="<%= m._id %>"><%= m.nombre || m.nombre_mat || 'Materia' %></option>
+                                    <% }) %>
+                                <% } %>
+                            </select>
+                        </div>
+                          <div class="col-md-6">
+                            <select name="alumno" class="form-select mb-3" required>
+                                <option value="" selected>Selecciona alumno</option>
+                                <% alumnos.forEach(a => { %>
+                                    <option value="<%= a._id %>"><%= a.nombre_usu %></option>
+                                <% }) %>
+                            </select>
+                            </div>
+                            <!-- selectMateria arriba -->
+                          </div>
+                          <div class="d-flex gap-2">
+                            <input type="number" name="parcial1" class="form-control mb-3" id="inputCalificacion" placeholder="Parcial 1" min="0" max="90" required>
+                            <input type="number" name="parcial2" class="form-control mb-3" placeholder="Parcial 2" min="0" max="90" required>
+                            <input type="number" name="parcial3" class="form-control mb-3" placeholder="Parcial 3" min="0" max="90" required>
+                          </div>
+                          <div></div>
+                          <div class="d-flex justify-content-end gap-2 mb-3">
+                            <button type="submit" class="btn btn-custom-blue btn-sm">Guardar Nota</button>
+                            <a href="/editar_perfil<%= usuario._id %>" class="btn btn-custom-blue btn-sm">Editar perfil</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card-text text-custom-light mt-4">Tabla de calificaciones recientes o alumnos pendientes de calificar.</div>
+                    
+                    <table class="table table-dark table-striped table-hover mt-4">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Materia</th>
+                          <th>Alumno</th>
+                          <th>Parcial1</th>
+                          <th>Parcial2</th>
+                          <th>Parcial3</th>
+                          <th>Promedio</th>
+                          <th>Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% if (calificaciones && calificaciones.length) { %>
+                          <% calificaciones.forEach((c, i) => { %>
+                            <tr>
+                              <th scope="row"><%= i+1 %></th>
+                              <td><%= c.materia?.nombre_mat || 'Materia' %></td>
+                              <td><%= c.alumno?.nombre_usu || 'Alumno' %></td>
+                              <td><%= Number(c.parcial1 || 0) %></td>
+                              <td><%= Number(c.parcial2 || 0) %></td>
+                              <td><%= Number(c.parcial3 || 0) %></td>
+                              <td><%= Number(c.promedio).toFixed(2) %></td>
+                              <td><button class="btn btn-sm btn-outline-info">Editar</button></td>
+                            </tr>
+                          <% }) %>
+                        <% } else { %>
+                          <tr><td colspan="8">No hay calificaciones</td></tr>
+                        <% } %>
+                      </tbody>
+                    </table>
+                </div>
+                
+                <div class="tab-pane fade" id="asistencia-pane" role="tabpanel" aria-labelledby="asistencia-tab" tabindex="0">
+                    <h5 class="card-title text-white">Reporte de Asistencia</h5>
+                    <p class="card-text text-custom-light">Aquí podrá registrar la asistencia diaria o consultar reportes.</p>
+                    <a href="#" class="btn btn-outline-warning">Registrar Asistencia</a>
+                </div>
+                
+                <div class="tab-pane fade" id="materias-pane" role="tabpanel" aria-labelledby="materias-tab" tabindex="0">
+                    <h5 class="card-title text-white">Listado de Materias Asignadas</h5>
+                    <table class="table table-dark table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Materia</th>
+                                <th scope="col">Horario</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">1</th>
+                                <td>Matemáticas</td>
+                                <td>Lunes y Miércoles 10:00 - 11:30</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="card-text text-custom-light">Accede a tus listados de alumnos y gestión de horarios.</p>
+                    <a href="#" class="btn btn-outline-info">Ver Listados</a>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<%- include("../templates/footer") %>

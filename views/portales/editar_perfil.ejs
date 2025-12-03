@@ -1,0 +1,60 @@
+<%- include("../templates/header", {titulo:"Inicio de Sesión"}) %>
+<form action="/usuario/<%= usuario.id %>/editar" method="POST" enctype="multipart/form-data" class="card p-4 bg-dark text-light">
+
+    <h4 class="mb-4">Editar Perfil</h4>
+
+    <!-- Nombre -->
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input 
+            type="text" 
+            name="nombre_usu" 
+            class="form-control" 
+            value="<%= usuario.nombre_usu %>" 
+            required
+        >
+    </div>
+
+    <!-- Correo -->
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input 
+            type="email" 
+            name="email" 
+            class="form-control" 
+            value="<%= usuario.email %>" 
+            required
+        >
+    </div>
+
+    <!-- Contraseña -->
+    <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input 
+            type="password" 
+            name="contraseña" 
+            class="form-control" 
+            placeholder="Nueva contraseña (opcional)"
+        >
+        <small class="text-secondary">Deja este campo vacío si no deseas cambiarla.</small>
+    </div>
+
+    <!-- Foto -->
+    <div class="mb-3">
+        <label class="form-label">Foto de perfil</label>
+        <input 
+            type="file" 
+            name="foto" 
+            class="form-control"
+            accept="image/*"
+        >
+        <% if (usuario.foto) { %>
+            <img src="/uploads/<%= usuario.foto %>" alt="Foto actual" class="img-thumbnail mt-2" width="150">
+        <% } %>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Guardar Cambios</button>
+
+</form>
+
+<%- include("../templates/footer") %>

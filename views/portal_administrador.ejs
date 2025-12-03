@@ -1,0 +1,119 @@
+<%- include("../templates/header", {titulo:"Portal del Administrador"}) %>
+
+<div class="d-flex flex-column justify-content-center align-items-center vh-100" style="padding: 20px;">
+  <div class="card card-custom shadow-lg border-custom" style="max-width: 1200px; width: 90%;">
+    <div class="card-header border-custom">
+      <h4 class="text-white text-center mb-2">Panel de Administración</h4>
+      <ul class="nav nav-tabs card-header-tabs" id="portalTabs" role="tablist">
+        
+        <li class="nav-item" role="presentation">
+          <a class="nav-link active" id="profesores-tab" data-bs-toggle="tab" data-bs-target="#profesores-pane" type="button" role="tab" aria-controls="profesores-pane" aria-selected="true" style="background-color: #3f72af; color: white; border-color: #3f72af;">
+            <i class="bi bi-person-workspace me-1"></i> Profesores
+          </a>
+        </li>
+
+        <li class="nav-item" role="presentation">
+          <a class="nav-link text-white opacity-75" id="alumnos-tab" data-bs-toggle="tab" data-bs-target="#alumnos-pane" type="button" role="tab" aria-controls="alumnos-pane" aria-selected="false">
+            <i class="bi bi-person-fill me-1"></i> Alumnos
+          </a>
+        </li>
+
+        <li class="nav-item" role="presentation">
+          <a class="nav-link text-white opacity-75" id="materias-tab" data-bs-toggle="tab" data-bs-target="#materias-pane" type="button" role="tab" aria-controls="materias-pane" aria-selected="false">
+            <i class="bi bi-book-fill me-1"></i> Materias
+          </a>
+        </li>
+
+        <li class="nav-item" role="presentation">
+          <a class="nav-link text-white opacity-75" id="calificaciones-tab" data-bs-toggle="tab" data-bs-target="#calificaciones-pane" type="button" role="tab" aria-controls="calificaciones-pane" aria-selected="false">
+            <i class="bi bi-pencil-fill me-1"></i> Calificaciones
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+    <div class="card-body">
+      <div class="tab-content" id="portalTabsContent">
+
+        <!-- PROFESORES -->
+        <div class="tab-pane fade show active" id="profesores-pane" role="tabpanel" aria-labelledby="profesores-tab">
+          <h5 class="card-title text-white mb-3">Gestión de Profesores</h5>
+
+          <form action="/admin/add-usuario" method="POST" class="border border-secondary p-3 rounded mb-4" id="formProfesor">
+            <input type="hidden" name="id" id="profesorId">
+            <input type="hidden" name="rol" value="Profesor">
+
+            <p class="card-text text-custom-light mb-4">Ingrese los datos del nuevo profesor.</p>
+
+            <div class="row">
+              <div class="mb-3 col-md-6">
+                <label for="nombreProfesor" class="form-label text-white opacity-75">Nombre Completo</label>
+                <input type="text" class="form-control" id="nombreProfesor" name="nombre_usu" required placeholder="Ej: Juan Pérez">
+              </div>
+
+              <div class="mb-3 col-md-6">
+                <label for="emailProfesor" class="form-label text-white opacity-75">Correo Electrónico</label>
+                <input type="email" class="form-control" id="emailProfesor" name="email" required placeholder="Ej: juan.perez@example.com">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="mb-4 col-md-6">
+                <label for="passwordProfesor" class="form-label text-white opacity-75">Contraseña Inicial</label>
+                <input type="password" class="form-control" id="passwordProfesor" name="contraseña" required placeholder="Ej: ********">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="submit" class="btn btn-custom-blue">Guardar Nuevo</button>
+              <button type="submit" formaction="/admin/update-usuario" formmethod="POST" class="btn btn-outline-light border-custom">Actualizar Seleccionado</button>
+              <button type="submit" formaction="/admin/delete-usuario" formmethod="POST" class="btn btn-outline-danger">Eliminar</button>
+            </div>
+          </form>
+
+          <h6 class="text-white mt-4 mb-3">Lista de Profesores Registrados</h6>
+          <table class="table table-dark table-striped table-hover" id="tableProfesores">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% profesores.forEach(profesor => { %>
+                <tr data-id="<%= profesor._id %>">
+                  <td><%= profesor._id %></td>
+                  <td><%= profesor.nombre_usu %></td>
+                  <td><%= profesor.email %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ALUMNOS (similar a profesores, pero con rol 'Alumno') -->
+        <!-- MATERIAS (con capacidad de crear, editar, eliminar materias) -->
+        <!-- CALIFICACIONES (asignadas a alumnos por materia y control de promedio) -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll("#tableProfesores tbody tr").forEach(row => {
+    row.addEventListener("click", () => {
+      const id = row.children[0].innerText.trim();
+      const nombre = row.children[1].innerText.trim();
+      const email = row.children[2].innerText.trim();
+
+      document.getElementById("profesorId").value = id;
+      document.getElementById("nombreProfesor").value = nombre;
+      document.getElementById("emailProfesor").value = email;
+    });
+  });
+</script>
+
+<%- include("../templates/footer") %>
