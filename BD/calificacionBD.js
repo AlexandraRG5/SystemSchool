@@ -90,10 +90,13 @@ export const asignarCalificacion = async (req, res) => {
   res.redirect("/portal_profesor");
 }
 
-export const verCalificacionesAlumno = async (req, res) => {
-  const califs = await Calificacion.find({ alumno: req.session.user._id })
-    .populate("materia")
-    .populate("profesor");
-
-  res.render("portal_estudiante", { califs });
+export async function verCalificacionesAlumno(idAlumno) {
+  try {
+    return await Calificacion.find({ alumno: idAlumno })
+      .populate("profesor", "nombre_usu")
+      .populate("materia", "nombre_mat");
+  } catch (err) {
+    console.error("Error al obtener calificaciones:", err);
+    throw err;
+  }
 }

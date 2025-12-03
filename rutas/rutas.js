@@ -57,7 +57,8 @@ router.get("/portales/portal_administrador", protegerRuta("Administrador"), asyn
 
 router.get("/portales/portal_estudiante", protegerRuta("Alumno"), async (req, res) => {
   try {
-    const calificaciones = await verCalificacionesAlumno(req.session.user.id);
+    const idAlumno = req.session.user.id;
+    const calificaciones = await verCalificacionesAlumno(idAlumno);
     res.render("portales/portal_estudiante", { usuario: req.session.user, titulo: "Portal del Estudiante", calificaciones });
   } catch (err) {
     console.error("Error al obtener calificaciones:", err);
@@ -107,7 +108,7 @@ router.post("/profesor/calificar", protegerRuta("Profesor"), async (req, res) =>
 
 router.post("/profesor/calificar/:id", editarCalificacion);
 
-router.get("/alumno/calificaciones", verCalificacionesAlumno);
+router.get("/alumno/calificaciones",  verCalificacionesAlumno);
 
 router.post("/admin/cambiar-rol", cambiarRol);
 
